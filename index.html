@@ -63,7 +63,7 @@ ul.list{list-style:none;margin:8px 0 0;padding:0}
 .tag.q{background:transparent;border:1px solid var(--line);color:var(--mute)}
 .tag.m{background:var(--redbg);color:var(--red)}
 .it.ok .t,.it.ok .d{opacity:.5;text-decoration:line-through}
-.hide-done .it.ok{display:none}.only-tr .it[data-k=p],.only-tr .it[data-k=q],.only-tr .it[data-k=b]{display:none}.no-b .it[data-k=b]{display:none}
+.hide-done .it.ok{display:none}.only-tr .it[data-k=p],.only-tr .it[data-k=q],.only-tr .it[data-k=b]{display:none}.no-b .it[data-k=b]{display:none}.no-j .zone[id^=jz],.no-j #oblig,.no-j #jefes,.no-j #jefes+.zintro{display:none}.only-tr .it[data-k=j]{display:none}.jh{margin-top:56px;font-size:clamp(26px,4vw,38px)}
 .share{background:var(--goldbg);border-radius:12px;padding:12px 16px;margin:6px 0}.share p{margin:4px 0}.share .row{display:flex;flex-wrap:wrap;gap:8px}.share input{flex:1 1 220px;font:16px ui-monospace,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 .note{font-size:13px;color:var(--mute);margin-top:30px}
 .sync{font-size:13px;color:var(--mute)}
@@ -101,12 +101,23 @@ ul.list{list-style:none;margin:8px 0 0;padding:0}
       <li>El DLC <i>Shadow of the Erdtree</i> no tiene trofeos y sus armas no cuentan.</li>
     </ol>
   </div>
+  <div class="rules" style="margin-top:14px">
+    <h2>Avisos de la build de sangrado</h2>
+    <ol>
+      <li><b>Máscara Blanca:</b> cógela antes de matar a Mohg. Después ya no está.</li>
+      <li><b>Millicent:</b> si quieres la Insignia Podrida, ayúdala en el Haligtree. Si la traicionas te quedas con la Prótesis y pierdes la Insignia: no puedes tener las dos.</li>
+      <li><b>DLC:</b> para entrar necesitas haber vencido a Radahn y a Mohg. Lo más cómodo es entrar antes del jefe final del juego base, hacia nivel 150.</li>
+      <li><b>Inmunes o resistentes al sangrado:</b> Radagon y la Bestia de Elden, los Avatares del Árbol Áureo, los Apóstoles Sacrodermos y Vyke. Lleva otra arma con afinidad Afilada para ellos.</li>
+      <li><b>Recetario [6] del Fuerte Haight:</b> un jugador cuenta que ya no estaba al volver muy avanzado el juego. Cógelo pronto por si acaso.</li>
+    </ol>
+  </div>
   <div class="navbar">
     <div class="tools">
       <input type="search" id="q" placeholder="Buscar jefe, objeto o zona…" aria-label="Buscar">
       <label><input type="checkbox" id="hd"> Ocultar completados</label>
       <label><input type="checkbox" id="ot"> Solo trofeos y legendarios</label>
       <label><input type="checkbox" id="nb"> Ocultar la build</label>
+      <label><input type="checkbox" id="nj"> Ocultar la lista de jefes</label>
       <button class="btn" id="exp" type="button">Exportar progreso</button>
       <button class="btn" id="imp" type="button">Importar progreso</button>
       <span class="sync" id="sync">Tu progreso se guarda en este navegador</span>
@@ -276,19 +287,261 @@ const Z=[
 ['plat','tr','Círculo de Elden (platino)','Elden Ring','Salta solo cuando tengas los otros 41. Felicidades, ya puedes desinstalar con la cabeza alta.',F('Trophy_and_Achievement_Guide')]
 ]}
 ];
+const J=[
+{id:'jz0',j:1,n:'Necrolimbo y Colina Tormentosa (Limgrave y Stormhill)',i:'',x:[
+['j001','j','Soldado de Godrick','Soldier of Godrick','Cementerio Varado, tutorial · Nv. 10','https://eldenring.wiki.fextralife.com/index.php?search=Soldier+of+Godrick&go=Go','',''],
+['j002','j','Hombre bestia de Farum Azula','Beastman of Farum Azula','final de la Cueva Groveside · Nv. 10','https://eldenring.wiki.fextralife.com/index.php?search=Beastman+of+Farum+Azula&go=Go','',''],
+['j003','j','Caballero sabueso Darriwil','Bloodhound Knight Darriwil','Evergaol del Sabueso Abandonado · Nv. 15','https://eldenring.wiki.fextralife.com/index.php?search=Bloodhound+Knight+Darriwil&go=Go','',''],
+['j004','j','Jefe semihumano','Demi-Human Chief','Cueva Costera · Nv. 15','https://eldenring.wiki.fextralife.com/index.php?search=Demi-Human+Chief&go=Go','',''],
+['j005','j','Duelista guardián de las tumbas','Grave Warden Duelist','Catacumbas Murkwater · Nv. 15','https://eldenring.wiki.fextralife.com/index.php?search=Grave+Warden+Duelist&go=Go','',''],
+['j006','j','Ave de la muerte','Deathbird','al este del Cobertizo del Maestro de Armas, de noche · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Deathbird&go=Go','',''],
+['j007','j','Lunático calabezudo','Mad Pumpkin Head','Ruinas Waypoint · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Mad+Pumpkin+Head&go=Go','',''],
+['j008','j','Barquero tibial','Tibia Mariner','zona inundada de Summonwater Village · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Tibia+Mariner&go=Go','',''],
+['margit','tr','Margit, el Augurio Caído','Margit, the Fell Omen','antes de la entrada al Castillo de Velo Tormentoso · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Margit%2C+the+Fell+Omen&go=Go','','R'],
+['j009','j','Perro guardián funerario del Árbol Áureo','Erdtree Burial Watchdog','Catacumbas Stormfoot · Nv. 25','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Burial+Watchdog&go=Go','',''],
+['j010','j','Centinela agreste','Tree Sentinel','patrulla junto a la Iglesia de Elleh · Nv. 25','https://eldenring.wiki.fextralife.com/index.php?search=Tree+Sentinel&go=Go','',''],
+['j011','j','Gólem guardián','Guardian Golem','Cueva Highroad · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Guardian+Golem&go=Go','',''],
+['j012','j','Espíritu del árbol ulcerado','Ulcerated Tree Spirit','Tumba del héroe Fringefolk · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Ulcerated+Tree+Spirit&go=Go','',''],
+['godrick','tr','Godrick, el Injertado','Godrick the Grafted','final del Castillo de Velo Tormentoso · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Godrick+the+Grafted&go=Go','','MR'],
+['j013','j','Dragón volador Agheel','Flying Dragon Agheel','Lago Agheel · Nv. 35','https://eldenring.wiki.fextralife.com/index.php?search=Flying+Dragon+Agheel&go=Go','',''],
+['j014','j','Cazador de esferas','Bell Bearing Hunter','Cobertizo del Maestro de Armas, de noche · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Bell+Bearing+Hunter&go=Go','',''],
+['j015','j','Caballero del crisol','Crucible Knight','Evergaol de la Colina Tormentosa · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Crucible+Knight&go=Go','',''],
+['j016','j','Vástago injertado','Grafted Scion','Capilla de la Espera, al volver más adelante · Nv. 45','https://eldenring.wiki.fextralife.com/index.php?search=Grafted+Scion&go=Go','',''],
+['j017','j','Asesina de los Cuchillos Negros','Black Knife Assassin','Catacumbas Deathtouched · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Black+Knife+Assassin&go=Go','',''],
+['j018','j','Caballería nocturna','Night\'s Cavalry','puente al norte del Lago Agheel, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','',''],
+['j019','j','Parches','Patches','Cueva Murkwater · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Patches&go=Go','',''],
+['j020','j','Trol excavapiedra','Stonedigger Troll','final del Túnel de Necrolimbo · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Stonedigger+Troll&go=Go','','']
+]},
+{id:'jz1',j:1,n:'Península Llorosa',i:'',x:[
+['j021','j','Sombra de cementerio','Cemetery Shade','Catacumbas Tombsward · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Cemetery+Shade&go=Go','',''],
+['leonine','tr','Bastardo leonino','Leonine Misbegotten','Castillo Morne · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Leonine+Misbegotten&go=Go','',''],
+['j022','j','Viejo héroe de Zamor','Ancient Hero of Zamor','Evergaol Llorosa · Nv. 25','https://eldenring.wiki.fextralife.com/index.php?search=Ancient+Hero+of+Zamor&go=Go','',''],
+['j023','j','Avatar del Árbol Áureo','Erdtree Avatar','Árbol Áureo menor del centro · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Avatar&go=Go','','B'],
+['j024','j','Perro guardián funerario del Árbol Áureo','Erdtree Burial Watchdog','Catacumbas Impaler\'s · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Burial+Watchdog&go=Go','',''],
+['j025','j','Bastardo escamoso','Scaly Misbegotten','Túnel Morne · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Scaly+Misbegotten&go=Go','',''],
+['j026','j','Oso rúnico','Runebear','Cueva Earthbore · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Runebear&go=Go','',''],
+['j027','j','Miranda, la flor marchita','Miranda the Blighted Bloom','Cueva Tombsward · Nv. 35','https://eldenring.wiki.fextralife.com/index.php?search=Miranda+the+Blighted+Bloom&go=Go','',''],
+['j028','j','Ave de la muerte','Deathbird','ruinas al norte del Castillo Morne, de noche · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Deathbird&go=Go','',''],
+['j029','j','Caballería nocturna','Night\'s Cavalry','alrededores del Castillo Morne, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B']
+]},
+{id:'jz2',j:1,n:'Liurnia de los Lagos',i:'',x:[
+['j030','j','Caracola invocadora','Spirit-Caller Snail','Catacumbas Road\'s End · Nv. 15','https://eldenring.wiki.fextralife.com/index.php?search=Spirit-Caller+Snail&go=Go','',''],
+['j031','j','Alabaster Lord','Alabaster Lord','Evergaol de la Tumba Real · Nv. 20','https://eldenring.wiki.fextralife.com/index.php?search=Alabaster+Lord&go=Go','',''],
+['j032','j','Adan, el Ladrón del Fuego','Adan, Thief of Fire','Malefactor\'s Evergaol · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Adan%2C+Thief+of+Fire&go=Go','',''],
+['j033','j','Bols, caballero cariano','Bols, Carian Knight','Evergaol Cuckoo\'s · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Bols%2C+Carian+Knight&go=Go','',''],
+['j034','j','Cristaliano','Crystalian','Túnel de Cristal de Raya Lucaria · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Crystalian&go=Go','',''],
+['j035','j','Ave de la muerte','Deathbird','noreste de la gracia Scenic Isle · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Deathbird&go=Go','',''],
+['j036','j','Asesino de augurios','Omenkiller','Aldea de los Albinaurics · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Omenkiller&go=Go','',''],
+['redwolf','tr','Lobo Rojo de Radagon','Red Wolf of Radagon','Academia de Raya Lucaria · Nv. 30','https://eldenring.wiki.fextralife.com/index.php?search=Red+Wolf+of+Radagon&go=Go','','R'],
+['j037','j','Cristalianos','Crystalian Spear & Crystalian Staff','Cueva de Cristal de la Academia · Nv. 35','https://eldenring.wiki.fextralife.com/index.php?search=Crystalian+Spear+%26+Crystalian+Staff&go=Go','',''],
+['j038','j','Perro guardián funerario del Árbol Áureo','Erdtree Burial Watchdog','Catacumbas Cliffbottom · Nv. 35','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Burial+Watchdog&go=Go','',''],
+['j039','j','Caballero sabueso','Bloodhound Knight','Cueva de Cristal Lakeside · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Bloodhound+Knight&go=Go','',''],
+['j040','j','Caballero Imputrescible','Cleanrot Knight','Cueva de Aguasquietas (da la Insignia de la espada alada) · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Cleanrot+Knight&go=Go','',''],
+['j041','j','Smarag, dragón de piedra refulgente','Glintstone Dragon Smarag','sur de la gracia Crystalline Woods · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Glintstone+Dragon+Smarag&go=Go','',''],
+['loretta','tr','Guardia Real Loretta','Royal Knight Loretta','Mansión Caria · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Royal+Knight+Loretta&go=Go','','B'],
+['j042','j','Renacido regio','Royal Revenant','bajo las Ruinas Kingsrealm · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Royal+Revenant&go=Go','',''],
+['j043','j','Sombra de cementerio','Cemetery Shade','Catacumbas Black Knife · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Cemetery+Shade&go=Go','',''],
+['rennala','tr','Rennala, Reina de la Luna Llena','Rennala, Queen of the Full Moon','cima de Raya Lucaria · Nv. 40','https://eldenring.wiki.fextralife.com/index.php?search=Rennala%2C+Queen+of+the+Full+Moon&go=Go','','M'],
+['j044','j','Avatar del Árbol Áureo','Erdtree Avatar','Árbol Áureo menor del noreste · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Avatar&go=Go','','B'],
+['j045','j','Avatar del Árbol Áureo','Erdtree Avatar','Árbol Áureo menor del suroeste · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Avatar&go=Go','','B'],
+['makar','tr','Dragón de magma Makar','Magma Wyrm Makar','Precipicio Ruin-Strewn · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Magma+Wyrm+Makar&go=Go','',''],
+['j046','j','Alecto, líder de los Cuchillos Negros','Alecto, Black Knife Ringleader','Evergaol del Cabecilla (da a Tiche) · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Alecto%2C+Black+Knife+Ringleader&go=Go','',''],
+['j047','j','Cazador de esferas','Bell Bearing Hunter','Iglesia de los Votos, de noche · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Bell+Bearing+Hunter&go=Go','',''],
+['j048','j','Noble sacrodermo','Godskin Noble','puente a la Torre Divina de Liurnia · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Godskin+Noble&go=Go','','B'],
+['j049','j','Adula, dragón de piedra refulgente','Glintstone Dragon Adula','norte de Liurnia, luego frente a la Catedral de Manus Celes · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Glintstone+Dragon+Adula&go=Go','',''],
+['j050','j','Asesina de los Cuchillos Negros','Black Knife Assassin','Liurnia este · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Black+Knife+Assassin&go=Go','',''],
+['j051','j','Ave del ritual fúnebre','Death Rite Bird','al sur de la gracia Gate Town North, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Death+Rite+Bird&go=Go','',''],
+['j052','j','Caballería nocturna','Night\'s Cavalry','sur de la Iglesia de Bellum, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B'],
+['j053','j','Caballería nocturna','Night\'s Cavalry','puente de Gate Town, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B'],
+['j054','j','Barquero tibial','Tibia Mariner','estanque al sur del Cobertizo del Artista · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Tibia+Mariner&go=Go','','']
+]},
+{id:'jz3',j:1,n:'Caelid',i:'',x:[
+['j055','j','Perros guardianes funerarios','Erdtree Burial Watchdog, dúo','Catacumbas del Árbol Áureo Menor · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Burial+Watchdog%2C+d%C3%BAo&go=Go','',''],
+['j056','j','Duelista frenético','Frenzied Duelist','Cueva Gaol · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Frenzied+Duelist&go=Go','',''],
+['j057','j','Lunáticos calabezudos','Mad Pumpkin Head, dúo','Ruinas Caelem · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Mad+Pumpkin+Head%2C+d%C3%BAo&go=Go','',''],
+['j058','j','Comandante O\'Neil','Commander O\'Neil','Pantano de Aeonia · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Commander+O%27Neil&go=Go','',''],
+['j059','j','Bestia de la Estrella fugaz','Fallingstar Beast','final del Túnel de Cristal de Sellia · Nv. 55','https://eldenring.wiki.fextralife.com/index.php?search=Fallingstar+Beast&go=Go','',''],
+['j060','j','Avatar del Árbol Áureo','Erdtree Avatar','Árbol Áureo menor del noroeste de Caelid · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Avatar&go=Go','','B'],
+['j061','j','Espadachina de Nox y Monje de Nox','Nox Swordstress & Nox Priest','Sellia, Pueblo de la Hechicería · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Nox+Swordstress+%26+Nox+Priest&go=Go','',''],
+['j062','j','Dragón de magma','Magma Wyrm','Túnel Gael · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Magma+Wyrm&go=Go','',''],
+['j063','j','Sombra de cementerio','Cemetery Shade','Catacumbas de Caelid · Nv. 65','https://eldenring.wiki.fextralife.com/index.php?search=Cemetery+Shade&go=Go','',''],
+['j064','j','Ekzykes, el decadente','Decaying Ekzykes','Camino de Caelid sur · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Decaying+Ekzykes&go=Go','',''],
+['j065','j','Caballero del crisol y Guerrero bastardo','Crucible Knight & Misbegotten Warrior','Catacumbas Redmane · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Crucible+Knight+%26+Misbegotten+Warrior&go=Go','',''],
+['radahn','tr','Radahn, Azote de las Estrellas','Starscourge Radahn','Castillo Redmane, festival (necesario para el DLC) · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Starscourge+Radahn&go=Go','','MB'],
+['j066','j','Ave del ritual fúnebre','Death Rite Bird','sureste de la gracia Southern Aeonia Swamp Bank, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Death+Rite+Bird&go=Go','',''],
+['j067','j','Caballería nocturna','Night\'s Cavalry','Camino de Caelid sur, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B']
+]},
+{id:'jz4',j:1,n:'Dragonbarrow (norte de Caelid)',i:'',x:[
+['j068','j','Mago guerrero Hugues','Battlemage Hugues','Evergaol de Sellia · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Battlemage+Hugues&go=Go','',''],
+['j069','j','Dragón volador Greyll','Flying Dragon Greyll','puente al Santuario Bestial · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Flying+Dragon+Greyll&go=Go','',''],
+['j070','j','Avatar putrefacto','Putrid Avatar','antes del puente al Santuario Bestial · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Putrid+Avatar&go=Go','',''],
+['j071','j','Putrid Crystalian Trio','Putrid Crystalian Trio','Escondite de Sellia · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Putrid+Crystalian+Trio&go=Go','',''],
+['j072','j','Espíritu del árbol putrefacto','Putrid Tree Spirit','Catacumbas War-Dead · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Putrid+Tree+Spirit&go=Go','',''],
+['j073','j','Dragona antigua Greyoll','Elder Dragon Greyoll','al oeste de la gracia Fort Faroth · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Elder+Dragon+Greyoll&go=Go','',''],
+['j074','j','Fiel de la Hoja Negra','Black Blade Kindred','entrada al Santuario Bestial · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Black+Blade+Kindred&go=Go','',''],
+['j075','j','Apóstol sacrodermo','Godskin Apostle','sótano de la Torre Divina de Caelid · Nv. 90','https://eldenring.wiki.fextralife.com/index.php?search=Godskin+Apostle&go=Go','','B'],
+['j076','j','Cazador de esferas','Bell Bearing Hunter','Mercader Aislado de Dragonbarrow, de noche · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Bell+Bearing+Hunter&go=Go','',''],
+['j077','j','Hombres bestia de Farum Azula','Beastman of Farum Azula, dúo','final de la Cueva de Dragonbarrow · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Beastman+of+Farum+Azula%2C+d%C3%BAo&go=Go','',''],
+['j078','j','Caballeros Imputrescibles','Cleanrot Knight, dúo','final de la Cueva Abandonada · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Cleanrot+Knight%2C+d%C3%BAo&go=Go','',''],
+['j079','j','Caballería nocturna','Night\'s Cavalry','puente junto a Lenne\'s Rise (da Paso de sabueso) · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B']
+]},
+{id:'jz5',j:1,n:'Altiplanicie de Altus',i:'',x:[
+['j080','j','Cristalianos','Crystalian Spear & Crystalian Ringblade','Túnel de Altus · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Crystalian+Spear+%26+Crystalian+Ringblade&go=Go','',''],
+['j081','j','Nigromante Garris','Necromancer Garris','Cueva del Sabio · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Necromancer+Garris&go=Go','',''],
+['j082','j','Perfumista Tricia y Guerrero bastardo','Perfumer Tricia & Misbegotten Warrior','Catacumbas Unsightly · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Perfumer+Tricia+%26+Misbegotten+Warrior&go=Go','',''],
+['j083','j','Gilika, la reina semihumana','Demi-Human Queen Gilika','Ruinas Lux · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Demi-Human+Queen+Gilika&go=Go','',''],
+['j084','j','Perro guardián funerario del Árbol Áureo','Erdtree Burial Watchdog','Catacumbas Wyndham · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Burial+Watchdog&go=Go','',''],
+['elemer','tr','Elemer de la Zarza','Elemer of the Briar','Castillo Sombreado · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Elemer+of+the+Briar&go=Go','',''],
+['j085','j','Noble sanguino','Sanguine Noble','Ruinas Whiteblood · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Sanguine+Noble&go=Go','',''],
+['j086','j','Caragusano','Wormface','Árbol Áureo menor de Altus · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Wormface&go=Go','',''],
+['j087','j','Godefroy, el Injertado','Godefroy the Grafted','Evergaol del Linaje Dorado · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Godefroy+the+Grafted&go=Go','',''],
+['j088','j','Bestia de la Estrella fugaz','Fallingstar Beast','sur de la entrada oeste de las Afueras de la capital · Nv. 75','https://eldenring.wiki.fextralife.com/index.php?search=Fallingstar+Beast&go=Go','',''],
+['j089','j','Apóstol sacrodermo','Godskin Apostle','Dominula, Aldea de los Molinos · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Godskin+Apostle&go=Go','','B'],
+['j090','j','Antigua dragona Lansseax','Ancient Dragon Lansseax','gracia Abandoned Coffin, luego al suroeste de Rampartside Path · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Ancient+Dragon+Lansseax&go=Go','','B'],
+['j091','j','Viejo héroe de Zamor','Ancient Hero of Zamor','Tumba del Héroe Santo · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Ancient+Hero+of+Zamor&go=Go','',''],
+['j092','j','Asesina de los Cuchillos Negros','Black Knife Assassin','Cueva del Sabio · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Black+Knife+Assassin&go=Go','',''],
+['j093','j','Asesina de los Cuchillos Negros','Black Knife Assassin','Tumba del Héroe Santo · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Black+Knife+Assassin&go=Go','',''],
+['j094','j','Caballería nocturna','Night\'s Cavalry','sur de la gracia Altus Highway Junction, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B'],
+['j095','j','Asesino de augurios y Miranda','Omenkiller & Miranda the Blighted Bloom','Gruta del Perfumista · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Omenkiller+%26+Miranda+the+Blighted+Bloom&go=Go','',''],
+['j096','j','Trol excavapiedra','Stonedigger Troll','Túnel Viejo de Altus · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Stonedigger+Troll&go=Go','',''],
+['j097','j','Barquero tibial','Tibia Mariner','Ruinas Wyndham · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Tibia+Mariner&go=Go','',''],
+['j098','j','Centinelas agrestes','Tree Sentinel, dúo','muralla exterior de Leyndell · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Tree+Sentinel%2C+d%C3%BAo&go=Go','','']
+]},
+{id:'jz6',j:1,n:'Monte Gelmir',i:'',x:[
+['j099','j','Espíritu del árbol ulcerado','Ulcerated Tree Spirit','junto a la gracia Seethewater Cave · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Ulcerated+Tree+Spirit&go=Go','',''],
+['j100','j','Vírgenes raptoras','Abductor Virgins, dúo','bajo la Mansión del Volcán · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Abductor+Virgins%2C+d%C3%BAo&go=Go','',''],
+['j101','j','Maggie, la reina semihumana','Demi-Human Queen Maggie','Aldea del Ermitaño · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Demi-Human+Queen+Maggie&go=Go','',''],
+['j102','j','Margot, la reina semihumana','Demi-Human Queen Margot','Cueva del Volcán · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Demi-Human+Queen+Margot&go=Go','',''],
+['j103','j','Ancestros de la putrefacción','Kindred of Rot, dúo','Cueva Seethewater · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Kindred+of+Rot%2C+d%C3%BAo&go=Go','',''],
+['j104','j','Lobo Rojo del Campeón','Red Wolf of the Champion','Tumba del Héroe de Gelmir · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Red+Wolf+of+the+Champion&go=Go','',''],
+['j105','j','Bestia adulta de la Estrella fugaz','Full-Grown Fallingstar Beast','una de las cumbres del Monte Gelmir · Nv. 75','https://eldenring.wiki.fextralife.com/index.php?search=Full-Grown+Fallingstar+Beast&go=Go','',''],
+['j106','j','Dragón de magma','Magma Wyrm','lago de lava del oeste · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Magma+Wyrm&go=Go','',''],
+['rykard','tr','Rykard, señor de la Blasfemia','Rykard, Lord of Blasphemy','Mansión del Volcán · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Rykard%2C+Lord+of+Blasphemy&go=Go','','MB'],
+['godskinnoble','tr','Noble sacrodermo','Godskin Noble','Templo de Eiglay, Mansión del Volcán · Nv. 90','https://eldenring.wiki.fextralife.com/index.php?search=Godskin+Noble&go=Go','','B']
+]},
+{id:'jz7',j:1,n:'Afueras de la capital y Leyndell, Capital Real',i:'',x:[
+['j107','j','Ave de la muerte','Deathbird','al este del Cobertizo del Mercader Ermitaño · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Deathbird&go=Go','',''],
+['j108','j','Señor de ónice','Onyx Lord','Túnel Sellado · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Onyx+Lord&go=Go','',''],
+['j109','j','Centinela agreste draconiano','Draconic Tree Sentinel','entrada a la Capital · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Draconic+Tree+Sentinel&go=Go','',''],
+['godfreyshade','tr','Godfrey, primer Señor del Círculo, sombra dorada','Godfrey, First Elden Lord','al sur de la gracia Western Capital Rampart · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Godfrey%2C+First+Elden+Lord&go=Go','','R'],
+['j110','j','Gemelos Caídos','Fell Twins','puente a las Tierras Prohibidas · Nv. 65','https://eldenring.wiki.fextralife.com/index.php?search=Fell+Twins&go=Go','',''],
+['j111','j','Esgar, Sacerdote de la Sangre','Esgar, Priest of Blood','Catacumbas de Leyndell (da la Exultación del Señor de la Sangre) · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Esgar%2C+Priest+of+Blood&go=Go','',''],
+['mohgomen','tr','Mohg, el Augurio','Mohg, the Omen','final de los Subterráneos de Leyndell · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Mohg%2C+the+Omen&go=Go','',''],
+['j112','j','Cazador de esferas','Bell Bearing Hunter','Cobertizo del Mercader Ermitaño, de noche · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Bell+Bearing+Hunter&go=Go','',''],
+['morgott','tr','Morgott, rey de los Augurios','Morgott, the Omen King','junto a la gracia Queen\'s Bedchamber · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Morgott%2C+the+Omen+King&go=Go','','MR'],
+['j113','j','Caballero del crisol y Caballero del crisol Ordovis','Crucible Knight & Crucible Knight Ordovis','Tumba del Héroe Auriza · Nv. 85','https://eldenring.wiki.fextralife.com/index.php?search=Crucible+Knight+%26+Crucible+Knight+Ordovis&go=Go','',''],
+['j114','j','Duelista guardián de las tumbas','Grave Warden Duelist','Tumba lateral de Auriza · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Grave+Warden+Duelist&go=Go','','']
+]},
+{id:'jz8',j:1,n:'Tierras Prohibidas',i:'',x:[
+['j115','j','Fiel de la Hoja Negra','Black Blade Kindred','camino al Gran Ascensor de Rold · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Black+Blade+Kindred&go=Go','',''],
+['j116','j','Caballería nocturna','Night\'s Cavalry','camino al Gran Ascensor de Rold, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry&go=Go','','B'],
+['j117','j','Lágrima mimética extraviada','Stray Mimic Tear','catacumbas bajo el Camino Oculto al Árbol Hierático · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Stray+Mimic+Tear&go=Go','','']
+]},
+{id:'jz9',j:1,n:'Cumbres de los Gigantes',i:'',x:[
+['niall','tr','Comandante Niall','Commander Niall','Castillo Sol · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Commander+Niall&go=Go','',''],
+['j118','j','Espíritu del árbol ulcerado','Ulcerated Tree Spirit','Catacumbas de la Cumbre de los Gigantes · Nv. 90','https://eldenring.wiki.fextralife.com/index.php?search=Ulcerated+Tree+Spirit&go=Go','',''],
+['j119','j','Boreal, la niebla gélida','Borealis the Freezing Fog','lago helado del noreste · Nv. 90','https://eldenring.wiki.fextralife.com/index.php?search=Borealis+the+Freezing+Fog&go=Go','',''],
+['j120','j','Avatar del Árbol Áureo','Erdtree Avatar','Árbol Áureo menor al este de Stargazer\'s Ruins · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Erdtree+Avatar&go=Go','','B'],
+['j121','j','Caballero Vyke de la Mesa Redonda','Vyke, Knight of the Roundtable','Evergaol del Aspirante a Señor · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Vyke%2C+Knight+of+the+Roundtable&go=Go','','B'],
+['j122','j','Apóstol y Noble sacrodermos','Godskin Apostle & Godskin Noble','Cueva Spiritcaller · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Godskin+Apostle+%26+Godskin+Noble&go=Go','','B'],
+['firegiant','tr','Gigante de fuego','Fire Giant','Pico de la Llama · Nv. 110','https://eldenring.wiki.fextralife.com/index.php?search=Fire+Giant&go=Go','','R'],
+['j123','j','Viejo héroe de Zamor','Ancient Hero of Zamor','Tumba del Héroe Conquistador de Gigantes · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Ancient+Hero+of+Zamor&go=Go','',''],
+['j124','j','Ave del ritual fúnebre','Death Rite Bird','norte de Stargazer\'s Ruins, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Death+Rite+Bird&go=Go','',''],
+['j125','j','Barquero tibial','Tibia Mariner','cresta al sur del Castillo Sol · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Tibia+Mariner&go=Go','','']
+]},
+{id:'jz10',j:1,n:'Campo Nevado Consagrado',i:'',x:[
+['j126','j','Gran dragón de magma Theodorix','Great Wyrm Theodorix','fuera de la Cueva de los Desamparados · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Great+Wyrm+Theodorix&go=Go','',''],
+['j127','j','Duelista guardián de las tumbas putrefacto','Putrid Grave Warden Duelist','Catacumbas del Campo Nevado · Nv. 85','https://eldenring.wiki.fextralife.com/index.php?search=Putrid+Grave+Warden+Duelist&go=Go','',''],
+['j128','j','Avatar putrefacto','Putrid Avatar','Árbol Áureo menor · Nv. 90','https://eldenring.wiki.fextralife.com/index.php?search=Putrid+Avatar&go=Go','',''],
+['j129','j','Astel, el astro fosco','Astel, Stars of Darkness','final del Túnel Yelough Anix · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Astel%2C+Stars+of+Darkness&go=Go','',''],
+['j130','j','Paladín bastardo','Misbegotten Crusader','final de la Cueva de los Desamparados · Nv. 100','https://eldenring.wiki.fextralife.com/index.php?search=Misbegotten+Crusader&go=Go','',''],
+['j131','j','Ave del ritual fúnebre','Death Rite Bird','río helado, sureste del Apostate Derelict, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Death+Rite+Bird&go=Go','',''],
+['j132','j','Caballería nocturna','Night\'s Cavalry, dúo','junto al carro del Campo Nevado, de noche · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Night%27s+Cavalry%2C+d%C3%BAo&go=Go','','B']
+]},
+{id:'jz11',j:1,n:'Árbol Hierático de Miquella (Haligtree)',i:'',x:[
+['lorettah','tr','Loretta, centinela del Árbol Hierático','Loretta, Knight of the Haligtree','templo del Árbol Hierático · Nv. 120','https://eldenring.wiki.fextralife.com/index.php?search=Loretta%2C+Knight+of+the+Haligtree&go=Go','','B'],
+['malenia','tr','Malenia, la Espada de Miquella','Malenia, Blade of Miquella','al suroeste de la gracia Haligtree Roots · Nv. 130','https://eldenring.wiki.fextralife.com/index.php?search=Malenia%2C+Blade+of+Miquella&go=Go','','M']
+]},
+{id:'jz12',j:1,n:'Ríos subterráneos y Nokron',i:'',x:[
+['ancestor','tr','Espíritu ancestral','Ancestor Spirit','Río Siofra · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Ancestor+Spirit&go=Go','',''],
+['j133','j','Soldado draconiano','Dragonkin Soldier','Río Siofra · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Dragonkin+Soldier&go=Go','',''],
+['dragonkin','tr','Soldado draconiano de Nokstella','Dragonkin Soldier of Nokstella','Río Ainsel · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Dragonkin+Soldier+of+Nokstella&go=Go','',''],
+['regal','tr','Espíritu ancestral majestuoso','Regal Ancestor Spirit','Nokron, Ciudad Eterna · Nv. 60','https://eldenring.wiki.fextralife.com/index.php?search=Regal+Ancestor+Spirit&go=Go','',''],
+['mimicboss','tr','Lágrima mimética','Mimic Tear','Nokron, Ciudad Eterna · Nv. –','https://eldenring.wiki.fextralife.com/index.php?search=Mimic+Tear&go=Go','',''],
+['gargoyles','tr','Gárgolas denodadas','Valiant Gargoyles','Acueducto de Siofra · Nv. 65','https://eldenring.wiki.fextralife.com/index.php?search=Valiant+Gargoyles&go=Go','',''],
+['j134','j','Campeones de Fia','Fia\'s Champions','Profundidades Deeproot, gracia Across the Roots · Nv. 50','https://eldenring.wiki.fextralife.com/index.php?search=Fia%27s+Champions&go=Go','',''],
+['fortissax','tr','Dragón liche Fortissax','Lichdragon Fortissax','Profundidades Deeproot, misión de Fia · Nv. 70','https://eldenring.wiki.fextralife.com/index.php?search=Lichdragon+Fortissax&go=Go','','M'],
+['j135','j','Caballera del crisol Siluria','Crucible Knight Siluria','Profundidades Deeproot · Nv. 110','https://eldenring.wiki.fextralife.com/index.php?search=Crucible+Knight+Siluria&go=Go','',''],
+['j136','j','Soldado draconiano','Dragonkin Soldier','Lago de la Putrefacción · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Dragonkin+Soldier&go=Go','',''],
+['astel','tr','Astel, Innato del Vacío','Astel, Naturalborn of the Void','sur del Lago de la Putrefacción · Nv. 80','https://eldenring.wiki.fextralife.com/index.php?search=Astel%2C+Naturalborn+of+the+Void&go=Go','','M'],
+['mohg','tr','Mohg, Señor de la Sangre','Mohg, Lord of Blood','Palacio de Mohgwyn (necesario para el DLC; coge antes la Máscara blanca) · Nv. 120','https://eldenring.wiki.fextralife.com/index.php?search=Mohg%2C+Lord+of+Blood&go=Go','','M']
+]},
+{id:'jz13',j:1,n:'Farum Azula, Leyndell en cenizas y final',i:'',x:[
+['godskinduo','tr','Dúo sacrodermo','Godskin Duo','Templo del Dragón, Farum Azula · Nv. 95','https://eldenring.wiki.fextralife.com/index.php?search=Godskin+Duo&go=Go','','RB'],
+['maliketh','tr','Maliketh, la Hoja Negra','Maliketh, the Black Blade','final de Farum Azula · Nv. 110','https://eldenring.wiki.fextralife.com/index.php?search=Maliketh%2C+the+Black+Blade&go=Go','','MRB'],
+['placidusax','tr','Señor dragón Placidusax','Dragonlord Placidusax','zona baja de Farum Azula, oculto · Nv. 120','https://eldenring.wiki.fextralife.com/index.php?search=Dragonlord+Placidusax&go=Go','','M'],
+['j137','j','Sir Gideon Ofnir el Omnisciente','Sir Gideon Ofnir, the All-Knowing','Leyndell en cenizas · Nv. 110','https://eldenring.wiki.fextralife.com/index.php?search=Sir+Gideon+Ofnir%2C+the+All-Knowing&go=Go','','R'],
+['hoarah','tr','Godfrey, primer Señor del Círculo / Hoarah Loux, guerrero','Godfrey, First Elden Lord / Hoarah Loux','Leyndell en cenizas · Nv. 110','https://eldenring.wiki.fextralife.com/index.php?search=Hoarah+Loux&go=Go','','MR'],
+['beast','q','Radagon de la Orden Dorada y Bestia del Círculo','Radagon of the Golden Order / Elden Beast','Trono Áureo · Nv. 125','https://eldenring.wiki.fextralife.com/index.php?search=Elden+Beast&go=Go','','MRB']
+]},
+{id:'jz14',j:1,n:'DLC: Shadow of the Erdtree (dificultad /10 según PowerPyx)',i:'',x:[
+['j138','j','Caballero de la soledad','Blackgaol Knight','Mausoleo sin nombre del Oeste, Llanura de las Tumbas · 5/10','https://eldenring.wiki.fextralife.com/index.php?search=Blackgaol+Knight&go=Go','',''],
+['j139','j','Bestia divina León Danzante','Divine Beast Dancing Lion','Belurat, Asentamiento de la Torre · 3/10','https://eldenring.wiki.fextralife.com/index.php?search=Divine+Beast+Dancing+Lion&go=Go','','MR'],
+['j140','j','Dragón de llama espectral','Ghostflame Dragon','lago al norte de la Llanura de las Tumbas · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Ghostflame+Dragon&go=Go','',''],
+['j141','j','Onze, maestro espadachín semihumano','Demi-Human Swordmaster Onze','final de la Prisión de Belurat · 2,5/10','https://eldenring.wiki.fextralife.com/index.php?search=Demi-Human+Swordmaster+Onze&go=Go','',''],
+['j142','j','Caballero de la Muerte','Death Knight','final de las Catacumbas Fog Rift · 4/10','https://eldenring.wiki.fextralife.com/index.php?search=Death+Knight&go=Go','',''],
+['j143','j','Rellana, Caballera de Luna Gemela','Rellana, Twin Moon Knight','final del Castillo Ensis · 8/10, nivel 160+','https://eldenring.wiki.fextralife.com/index.php?search=Rellana%2C+Twin+Moon+Knight&go=Go','','MR'],
+['j144','j','Hipopótamo dorado','Golden Hippopotamus','puerta principal de la Fortaleza Sombría · 2,5/10','https://eldenring.wiki.fextralife.com/index.php?search=Golden+Hippopotamus&go=Go','','R'],
+['j145','j','Sir Ansbach','Sir Ansbach','Fortaleza Sombría, almacén (⚠️ mejor NO matarlo: te cierra su misión) · 3/10','https://eldenring.wiki.fextralife.com/index.php?search=Sir+Ansbach&go=Go','',''],
+['j146','j','Dragón de llama espectral','Ghostflame Dragon','al sur de las Ruinas Moorth · 3,5/10','https://eldenring.wiki.fextralife.com/index.php?search=Ghostflame+Dragon&go=Go','',''],
+['j147','j','Caballero Negro Edredd','Black Knight Edredd','Fuerte de la Reprimenda · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Black+Knight+Edredd&go=Go','',''],
+['j148','j','Sanguinemigo jefe','Chief Bloodfiend','Cueva Rivermouth · 3/10','https://eldenring.wiki.fextralife.com/index.php?search=Chief+Bloodfiend&go=Go','',''],
+['j149','j','Dragón de llama espectral','Ghostflame Dragon','Costa Cerúlea · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Ghostflame+Dragon&go=Go','',''],
+['j150','j','Bailarina de Ranah','Dancer of Ranah','Mausoleo sin nombre del Sur · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Dancer+of+Ranah&go=Go','',''],
+['j151','j','Marigga, la reina semihumana','Demi-Human Queen Marigga','al norte de la gracia Cerulean Coast West · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Demi-Human+Queen+Marigga&go=Go','',''],
+['j152','j','Caballero putrefacto','Putrescent Knight','Fisura del Ataúd de Piedra, cráter al sur de la Costa Cerúlea · 6/10, nivel 160+','https://eldenring.wiki.fextralife.com/index.php?search=Putrescent+Knight&go=Go','','M'],
+['j153','j','Hombre dragón antiguo','Ancient Dragon-Man','Pozo del Dragón (da la Gran katana del cazador de dragones) · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Ancient+Dragon-Man&go=Go','',''],
+['j154','j','Dragones de pico escarpado','Jagged Peak Drake, x3','Pico Escarpado · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Jagged+Peak+Drake&go=Go','',''],
+['j155','j','Dragón antiguo Senessax','Ancient Dragon Senessax','ladera del Pico Escarpado · 6/10','https://eldenring.wiki.fextralife.com/index.php?search=Ancient+Dragon+Senessax&go=Go','',''],
+['j156','j','Bayle el Temible','Bayle the Dread','cima del Pico Escarpado · 8/10, de los más duros','https://eldenring.wiki.fextralife.com/index.php?search=Bayle+the+Dread&go=Go','','M'],
+['j157','j','Ave del ritual fúnebre','Death Rite Bird','Tumba Oculta de Charo · 4,5/10','https://eldenring.wiki.fextralife.com/index.php?search=Death+Rite+Bird&go=Go','',''],
+['j158','j','Doliente','Lamenter','Prisión del Doliente · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Lamenter&go=Go','',''],
+['j159','j','Messmer el Empalador','Messmer the Impaler','cima de la Fortaleza Sombría · 7,5/10','https://eldenring.wiki.fextralife.com/index.php?search=Messmer+the+Impaler&go=Go','','MR'],
+['j160','j','Oso Rojo','Red Bear','Mausoleo sin nombre del Norte · 4/10','https://eldenring.wiki.fextralife.com/index.php?search=Red+Bear&go=Go','',''],
+['j161','j','Rugalea, el Gran Oso Rojo','Rugalea the Great Red Bear','Base de Rauh, barranco norte · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Rugalea+the+Great+Red+Bear&go=Go','',''],
+['j162','j','Caballero de la Muerte','Death Knight','Catacumbas Scorpion River · 4/10','https://eldenring.wiki.fextralife.com/index.php?search=Death+Knight&go=Go','',''],
+['j163','j','Rakshasa','Rakshasa','Mausoleo sin nombre del Este (da su Gran katana) · 4/10','https://eldenring.wiki.fextralife.com/index.php?search=Rakshasa&go=Go','',''],
+['j164','j','Jori, inquisidor anciano','Jori, Elder Inquisitor','Catacumbas Darklight · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Jori%2C+Elder+Inquisitor&go=Go','',''],
+['j165','j','Midra, Señor de la Llama Frenética','Midra, Lord of Frenzied Flame','Mansión de Midra, Bosque Abisal · 5/10','https://eldenring.wiki.fextralife.com/index.php?search=Midra%2C+Lord+of+Frenzied+Flame&go=Go','','M'],
+['j166','j','Hojamaldita Labirith','Curseblade Labirith','Prisión de Bonny · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Curseblade+Labirith&go=Go','',''],
+['j167','j','Comandante Gaius','Commander Gaius','puerta trasera de la Fortaleza Sombría · 6/10','https://eldenring.wiki.fextralife.com/index.php?search=Commander+Gaius&go=Go','','M'],
+['j168','j','Centinelas agrestes','Tree Sentinel, x2','Hinterland, pared secreta con el gesto "O Mother" · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Tree+Sentinel&go=Go','',''],
+['j169','j','Bestia de la Estrella fugaz','Fallingstar Beast','Ruinas del Dedo de Dheo · 2/10','https://eldenring.wiki.fextralife.com/index.php?search=Fallingstar+Beast&go=Go','',''],
+['j170','j','Avatar del Árbol Umbrío','Scadutree Avatar','Base del Árbol Umbrío · 3/10','https://eldenring.wiki.fextralife.com/index.php?search=Scadutree+Avatar&go=Go','','MB'],
+['j171','j','Metyr, madre de Dedos','Metyr, Mother of Fingers','Catedral de Manus Metyr, misión de Ymir · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Metyr%2C+Mother+of+Fingers&go=Go','','M'],
+['j172','j','Conde Ymir, madre de Dedos, y Jolán','Count Ymir & Swordhand of Night Jolán','Catedral de Manus Metyr, final de la misión de Ymir · 1/10','https://eldenring.wiki.fextralife.com/index.php?search=Count+Ymir+%26+Swordhand+of+Night+Jol%C3%A1n&go=Go','',''],
+['j173','j','Bestia divina León Danzante, 2.º','Divine Beast Dancing Lion','Ruinas Antiguas, gracia Grand Stairway · 3/10','https://eldenring.wiki.fextralife.com/index.php?search=Divine+Beast+Dancing+Lion&go=Go','',''],
+['j174','j','Romina, la santa del brote','Romina, Saint of the Bud','Iglesia del Brote, Ruinas Antiguas de Rauh · 3/10','https://eldenring.wiki.fextralife.com/index.php?search=Romina%2C+Saint+of+the+Bud&go=Go','','MR'],
+['j175','j','Needle Knight Leda y aliados','Needle Knight Leda y aliados','Enir-Ilim · 4/10','https://eldenring.wiki.fextralife.com/index.php?search=Needle+Knight+Leda+y+aliados&go=Go','','R'],
+['j176','j','Radahn, consorte prometido','Promised Consort Radahn','Enir-Ilim, final del DLC · 9-10/10, el más difícil','https://eldenring.wiki.fextralife.com/index.php?search=Promised+Consort+Radahn&go=Go','','MR']
+]}
+];
+const REQ={id:'oblig',j:1,n:'Jefes obligatorios (en orden)',i:'Los que tienes que vencer sí o sí para acabar el juego base y el DLC. Son las mismas casillas que en la lista completa.',x:J.flatMap(z=>z.x).filter(x=>x[7]&&x[7].includes('R'))};
+const ZZ=[...Z,REQ,...J];
 const CAT={arm:['Armamentos',9],ash:['Cenizas',6],spl:['Hechizos',7],tal:['Talismanes',8]};
 const LEGT={arm:'Armamentos legendarios',ash:'Cenizas legendarias',spl:'Hechizos legendarios',tal:'Talismanes legendarios'};
 const KEY='er-platino-v1';
 let done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const all=Z.flatMap(z=>z.x);
+const all=[...new Map(ZZ.flatMap(z=>z.x).map(x=>[x[0],x])).values()];
 const zonesEl=document.getElementById('zones');
-zonesEl.innerHTML=Z.map(z=>`<section class="zone" id="${z.id}"><div class="zhead"><h2>${esc(z.n)}</h2><span class="cnt" data-c="${z.id}"></span></div><div class="bar"><i data-b="${z.id}"></i></div><p class="zintro">${esc(z.i)}</p><ul class="list">${z.x.map(([id,k,t,en,d,u,m])=>`<li class="it" data-id="${id}" data-k="${k}" data-s="${esc((t+' '+en+' '+d+' '+z.n).toLowerCase())}"><input type="checkbox" id="c-${id}" aria-label="${esc(t)}"><label for="c-${id}" class="t">${esc(t)} <span class="en">· ${esc(en)}</span></label><div class="d">${esc(d)}</div>${m?`<div class="w">⚠ ${esc(m)}</div>`:''}<div class="meta">${k==='tr'?'<span class="tag">Trofeo</span>':k==='q'?'<span class="tag q">Paso de misión</span>':k==='p'?'<span class="tag q">Recorrido</span>':k==='b'?'<span class="tag q">Build de sangrado</span>':`<span class="tag">${esc(LEGT[k])}</span>`}${m?'<span class="tag m">Perdible</span>':''}<a href="${u}" target="_blank" rel="noopener">Ubicación y mapa ↗</a></div></li>`).join('')}</ul></section>`).join('');
-document.getElementById('nav').innerHTML=Z.map(z=>`<a href="#${z.id}" data-n="${z.id}">${esc(z.n.split(',')[0].split(' y ')[0].split(':')[0])}</a>`).join('');
+zonesEl.innerHTML=ZZ.map(z=>`${z.id==='oblig'?'<h2 class="jh" id="jefes">Todos los jefes del juego</h2><p class="zintro">Lista completa por regiones, con nivel recomendado (SpielTimes) o dificultad sobre 10 en el DLC (PowerPyx). Los que ya salen en la ruta comparten casilla: si marcas uno, se marca en los dos sitios.</p>':''}<section class="zone" id="${z.id}"><div class="zhead"><h2>${esc(z.n)}</h2><span class="cnt" data-c="${z.id}"></span></div><div class="bar"><i data-b="${z.id}"></i></div><p class="zintro">${esc(z.i)}</p><ul class="list">${z.x.map(([id,k,t,en,d,u,m,f])=>`<li class="it" data-id="${id}" data-k="${k}" data-s="${esc((t+' '+en+' '+d+' '+z.n).toLowerCase())}"><input type="checkbox" id="c-${z.id}-${id}" aria-label="${esc(t)}"><label for="c-${z.id}-${id}" class="t">${esc(t)} <span class="en">· ${esc(en)}</span></label><div class="d">${esc(d)}</div>${m?`<div class="w">⚠ ${esc(m)}</div>`:''}<div class="meta">${k==='tr'?'<span class="tag">Trofeo</span>':k==='q'?'<span class="tag q">Paso de misión</span>':k==='p'?'<span class="tag q">Recorrido</span>':k==='b'?'<span class="tag q">Build de sangrado</span>':k==='j'?'<span class="tag q">Jefe</span>':`<span class="tag">${esc(LEGT[k])}</span>`}${m?'<span class="tag m">Perdible</span>':''}${f&&f.includes('M')?'<span class="tag">Principal</span>':''}${f&&f.includes('R')?'<span class="tag">Obligatorio</span>':''}${f&&f.includes('B')?'<span class="tag m">Resiste el sangrado</span>':''}<a href="${u}" target="_blank" rel="noopener">${z.j?'Ficha del jefe ↗':'Ubicación y mapa ↗'}</a></div></li>`).join('')}</ul></section>`).join('');
+document.getElementById('nav').innerHTML=Z.map(z=>`<a href="#${z.id}" data-n="${z.id}">${esc(z.n.split(',')[0].split(' y ')[0].split(':')[0])}</a>`).join('')+'<a href="#jefes" data-n="jefes">Todos los jefes</a>';
 function render(){
   for(const li of document.querySelectorAll('.it')){const on=done.has(li.dataset.id);li.classList.toggle('ok',on);li.querySelector('input').checked=on}
-  for(const z of Z){const c=z.x.filter(x=>done.has(x[0])).length;document.querySelector(`[data-c="${z.id}"]`).textContent=`${c}/${z.x.length}`;document.querySelector(`[data-b="${z.id}"]`).style.width=(100*c/z.x.length)+'%';document.querySelector(`[data-n="${z.id}"]`).classList.toggle('done',c===z.x.length)}
+  for(const z of ZZ){const c=z.x.filter(x=>done.has(x[0])).length;document.querySelector(`[data-c="${z.id}"]`).textContent=`${c}/${z.x.length}`;document.querySelector(`[data-b="${z.id}"]`).style.width=(100*c/Math.max(1,z.x.length))+'%';const nv=document.querySelector(`[data-n="${z.id}"]`);if(nv)nv.classList.toggle('done',c===z.x.length)}
+  {const jx=[...new Set(J.flatMap(z=>z.x).map(x=>x[0]))];document.querySelector('[data-n="jefes"]').classList.toggle('done',jx.every(i=>done.has(i)))}
   const cats=Object.keys(CAT).map(k=>{const c=all.filter(x=>x[1]===k&&done.has(x[0])).length;return[k,c,CAT[k][1]]});
   const legDone=cats.filter(([k,c,t])=>c>=t).length;
   const tr=all.filter(x=>x[1]==='tr'&&done.has(x[0])).length+legDone;
@@ -302,13 +555,14 @@ const sync=document.getElementById('sync');
 async function push(){if(!ref)return;if(writing){pending=true;return}writing=true;try{await ref.set({done:[...done],at:Date.now()});sync.textContent='Progreso guardado en tu cuenta'}catch(e){sync.textContent='Guardado solo en este navegador'}writing=false;if(pending){pending=false;push()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}clearTimeout(timer);timer=setTimeout(push,800)}
 zonesEl.addEventListener('change',e=>{const li=e.target.closest('.it');if(!li)return;e.target.checked?done.add(li.dataset.id):done.delete(li.dataset.id);render();save()});
+document.getElementById('nj').addEventListener('change',e=>document.body.classList.toggle('no-j',e.target.checked));
 document.getElementById('nb').addEventListener('change',e=>document.body.classList.toggle('no-b',e.target.checked));
 document.getElementById('ot').addEventListener('change',e=>document.body.classList.toggle('only-tr',e.target.checked));
 document.getElementById('hd').addEventListener('change',e=>document.body.classList.toggle('hide-done',e.target.checked));
 document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();for(const li of document.querySelectorAll('.it'))li.style.display=!q||li.dataset.s.includes(q)?'':'none'});
 
 // Código de progreso: un bit por paso en un orden fijo; los pasos nuevos se añaden al final de IDS.
-const IDS=['aflame','ancestor','astel','azur','beast','bell','chapel','darkmoongs','dectusL','dectusR','dectuslift','devourer','dragoncrest','dragonkin','eclipse','eldenstars','elemer','elleh','endflame','endlord','endstars','f1','favor','fellgod','fia1','fia2','finlay','firegiant','flame1','fortissax','foundingrain','gargoyles','glintkey','godfreyicon','godfreyshade','godrick','godskinduo','godskinnoble','godslaying','goldenorder','grafted','gransax','graveyard','greatrune','greyoll','haligL','haligR','hoarah','keys','kristoff','leonine','lhutel','loretta','lorettah','makar','malenia','maliketh','marais','margit','marikaseal','mimicash','mimicboss','mohg','mohgomen','morgott','niall','nightflame','nokron','nokstella','ogha','oldlord','ordina','placidusax','plat','radagonicon','radahn','ranni1','ranni2','ranni3','ranni4','rannimoon','redwolf','regal','rennala','rold','roundtable','ruins','runes2','rykard','sellen1','sellen2','siofra','soreseal','starsruin','tiche','torrent','jelly','bloodyslash','cookbook6','houndfang','reduvia','favor0','wingedins','nagakiba','millicent1','houndstep','radahnset','whetblade','eleonora','lionel','exultation','seppuku','rob','whitemask','rottenins','handmalenia','alexander','dlcbeast','milady','backhand','greatkatana','dhkatana','rakshasa','gaiusset'];
+const IDS=['aflame','ancestor','astel','azur','beast','bell','chapel','darkmoongs','dectusL','dectusR','dectuslift','devourer','dragoncrest','dragonkin','eclipse','eldenstars','elemer','elleh','endflame','endlord','endstars','f1','favor','fellgod','fia1','fia2','finlay','firegiant','flame1','fortissax','foundingrain','gargoyles','glintkey','godfreyicon','godfreyshade','godrick','godskinduo','godskinnoble','godslaying','goldenorder','grafted','gransax','graveyard','greatrune','greyoll','haligL','haligR','hoarah','keys','kristoff','leonine','lhutel','loretta','lorettah','makar','malenia','maliketh','marais','margit','marikaseal','mimicash','mimicboss','mohg','mohgomen','morgott','niall','nightflame','nokron','nokstella','ogha','oldlord','ordina','placidusax','plat','radagonicon','radahn','ranni1','ranni2','ranni3','ranni4','rannimoon','redwolf','regal','rennala','rold','roundtable','ruins','runes2','rykard','sellen1','sellen2','siofra','soreseal','starsruin','tiche','torrent','jelly','bloodyslash','cookbook6','houndfang','reduvia','favor0','wingedins','nagakiba','millicent1','houndstep','radahnset','whetblade','eleonora','lionel','exultation','seppuku','rob','whitemask','rottenins','handmalenia','alexander','dlcbeast','milady','backhand','greatkatana','dhkatana','rakshasa','gaiusset','j001','j002','j003','j004','j005','j006','j007','j008','j009','j010','j011','j012','j013','j014','j015','j016','j017','j018','j019','j020','j021','j022','j023','j024','j025','j026','j027','j028','j029','j030','j031','j032','j033','j034','j035','j036','j037','j038','j039','j040','j041','j042','j043','j044','j045','j046','j047','j048','j049','j050','j051','j052','j053','j054','j055','j056','j057','j058','j059','j060','j061','j062','j063','j064','j065','j066','j067','j068','j069','j070','j071','j072','j073','j074','j075','j076','j077','j078','j079','j080','j081','j082','j083','j084','j085','j086','j087','j088','j089','j090','j091','j092','j093','j094','j095','j096','j097','j098','j099','j100','j101','j102','j103','j104','j105','j106','j107','j108','j109','j110','j111','j112','j113','j114','j115','j116','j117','j118','j119','j120','j121','j122','j123','j124','j125','j126','j127','j128','j129','j130','j131','j132','j133','j134','j135','j136','j137','j138','j139','j140','j141','j142','j143','j144','j145','j146','j147','j148','j149','j150','j151','j152','j153','j154','j155','j156','j157','j158','j159','j160','j161','j162','j163','j164','j165','j166','j167','j168','j169','j170','j171','j172','j173','j174','j175','j176'];
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return Uint8Array.from(atob(t),c=>c.charCodeAt(0))};
 function enc(){const u=new Uint8Array(Math.ceil(IDS.length/8));IDS.forEach((id,i)=>{if(done.has(id))u[i>>3]|=1<<(i&7)});return 'ER1-'+b64(u)}
