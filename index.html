@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platino Elden Ring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: compañero de partida con humor seco, pero cada dato es preciso y enlazado.
+   IDEA: el Círculo de Elden que se va reconstruyendo; cada casilla marcada es un fragmento de runa.
+   PICTURE: anillo dorado de progreso grande con contador de trofeos y los cuatro legendarios.
+   COLOUR and TYPE: noche de las Tierras Intermedias (casi negro cálido) con oro del Árbol Áureo y un rojo de Llama Frenética para avisos; Cinzel + Inter.
+   LAYOUT: cabecera con anillo, reglas de oro, fila de zonas, luego zonas en orden con su checklist. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#12100c);--card:light-dark(#ffffff,#1b1812);--ink:light-dark(#1d1a14,#ede6d4);
+--mute:light-dark(#6b6352,#a99f88);--line:light-dark(#e4dccb,#2e2920);--gold:light-dark(#8a6a1f,#d4b05a);
+--goldbg:light-dark(#f3ead2,#2a2415);--red:light-dark(#b3261e,#ff7a5c);--redbg:light-dark(#fbe9e6,#2e1814);--ok:light-dark(#3f6b2c,#9cc47c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(22px,3vw,30px)}
+a{color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.lead{color:var(--mute);max-width:60ch;margin:14px 0 0}
+.ring{position:relative;max-width:340px;width:100%;aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .n{font-family:Cinzel,serif;font-size:clamp(40px,7vw,60px);font-weight:700;line-height:1}
+.ring .s{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+.stat.full{border-color:var(--gold);background:var(--goldbg)}
+.rules{background:var(--redbg);border-radius:14px;padding:18px 22px;margin-top:8px}
+.rules h2{font-size:22px;color:var(--red)}
+.rules ol{margin:10px 0 0;padding-left:22px}.rules li{margin:4px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.tools input[type=search]{flex:1 1 220px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.btn{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.nav a.done{border-color:var(--ok);color:var(--ok)}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}}
+.zone{margin-top:34px;scroll-margin-top:70px}
+.zhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding-bottom:8px}
+.zhead .cnt{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.zintro{color:var(--mute);margin:10px 0 4px;max-width:75ch}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+ul.list{list-style:none;margin:8px 0 0;padding:0}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it input{width:24px;height:24px;margin:2px 10px;accent-color:var(--gold);cursor:pointer}
+.it .t{font-weight:600}.it .en{color:var(--mute);font-weight:400;font-size:14px}
+.it .d{grid-column:2;color:var(--ink);font-size:15px}
+.it .w{grid-column:2;color:var(--red);font-size:14px;font-weight:500}
+.it .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
+.tag{padding:2px 8px;border-radius:999px;background:var(--goldbg);color:var(--gold);font-weight:600}
+.tag.q{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.tag.m{background:var(--redbg);color:var(--red)}
+.it.ok .t,.it.ok .d{opacity:.5;text-decoration:line-through}
+.hide-done .it.ok{display:none}.only-tr .it[data-k=p],.only-tr .it[data-k=q]{display:none}
+.share{background:var(--goldbg);border-radius:12px;padding:12px 16px;margin:6px 0}.share p{margin:4px 0}.share .row{display:flex;flex-wrap:wrap;gap:8px}.share input{flex:1 1 220px;font:16px ui-monospace,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.note{font-size:13px;color:var(--mute);margin-top:30px}
+.sync{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.ring{max-width:250px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.bar i,#arc{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>El platino de Elden Ring en una sola partida, desde el principio</h1>
+    <p class="lead">Recorrido paso a paso desde la Capilla de la Espera, en el mismo orden de zonas que Eliteguias y Vandal: los hitos que abren camino y todo lo que piden los trofeos. Marca cada casilla al completarla; tu progreso se guarda solo. Cada enlace «Ubicación y mapa» abre la ficha de Fextralife, que trae la posición exacta en su mapa interactivo.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="ring" aria-label="Progreso de trofeos">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="86" fill="none" stroke="var(--line)" stroke-width="10"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="62" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>
+      <circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="0 541" style="transition:stroke-dasharray .6s"/>
+    </svg>
+    <div class="c"><div class="n" id="tn">0/42</div><div class="s">trofeos</div><div class="s" id="pn">0 % de la ruta</div></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rules">
+    <h2>Las 6 reglas de oro (léelas antes de liarla)</h2>
+    <ol>
+      <li><b>No ataques a Ranni, Sellen, Azur ni Fia.</b> Sin Ranni no hay final Era Estelar; sin Fia no hay Fortissax; sin Sellen y Azur no hay Estrellas de la Ruina.</li>
+      <li><b>No abras la puerta de los Tres Dedos</b> (cloacas de Leyndell) hasta el último paso. Basta con descansar en la gracia que hay delante.</li>
+      <li><b>Coge el Rayo de Gransax en Leyndell antes de ir a Farum Azula.</b> Después la ciudad se convierte en ceniza y la lanza desaparece.</li>
+      <li><b>Tras vencer a la Bestia de Elden, no toques la estatua de Marika</b> hasta haber subido la copia del guardado a la nube.</li>
+      <li>Los objetos legendarios solo hay que <b>tenerlos</b>, no usarlos. Tu build de destreza puede seguir mirando a los bastones con desprecio.</li>
+      <li>El DLC <i>Shadow of the Erdtree</i> no tiene trofeos y sus armas no cuentan.</li>
+    </ol>
+  </div>
+  <div class="navbar">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar jefe, objeto o zona…" aria-label="Buscar">
+      <label><input type="checkbox" id="hd"> Ocultar completados</label>
+      <label><input type="checkbox" id="ot"> Solo trofeos y legendarios</label>
+      <button class="btn" id="exp" type="button">Exportar progreso</button>
+      <button class="btn" id="imp" type="button">Importar progreso</button>
+      <span class="sync" id="sync">Tu progreso se guarda en este navegador</span>
+    </div>
+    <div class="share" id="share" hidden>
+      <p id="shtxt"></p>
+      <div class="row"><input id="code" aria-label="Código de progreso" autocomplete="off" spellcheck="false"><button class="btn" id="go" type="button"></button><button class="btn" id="cl" type="button">Cerrar</button></div>
+      <p class="sync" id="shmsg" aria-live="polite"></p>
+    </div>
+    <nav class="nav" id="nav" aria-label="Zonas"></nav>
+  </div>
+  <main id="zones"></main>
+  <p class="note">Nombres: los de los trofeos coinciden con la traducción española; los de algunos objetos legendarios cambian según la fuente, por eso va también el nombre en inglés, que es el que encontrarás en Fextralife. Mapa general: <a href="https://eldenring.wiki.fextralife.com/Interactive_Map">mapa interactivo de Fextralife</a> y <a href="https://mapgenie.io/elden-ring">Map Genie</a>. Guías de apoyo: <a href="https://www.powerpyx.com/elden-ring-trophy-guide-roadmap/">PowerPyx</a> (la referencia del platino, en inglés), <a href="https://vandal.elespanol.com/guias/guia-elden-ring-trucos-consejos-y-secretos/historia">Vandal</a> y <a href="https://www.eliteguias.com/guias/e/er/elden-ring-p1.php">Eliteguias</a> (recorrido por zonas en español).</p>
+</div></section>
+
+<script>
+{
+const F=p=>'https://eldenring.wiki.fextralife.com/'+p;
+// k: tipo (tr=trofeo, arm/ash/spl/tal=legendario, q=misión/paso), m: aviso de perdible
+const Z=[
+{id:'inicio',n:'El comienzo: Capilla de la Espera y primeros pasos',i:'Desde el minuto uno. Si ya lo has hecho, márcalo y a otra cosa; si te falta algo, aquí lo verás.',x:[
+['chapel','p','Capilla de la Espera','Chapel of Anticipation','Tutorial. El Injertado Engendrado te va a ganar casi seguro: es lo previsto. Despiertas en el Cementerio Aislado.',F('Chapel_of_Anticipation')],
+['graveyard','p','Cementerio Aislado y salida a Necrolimbo','Stranded Graveyard','Descansa en la primera gracia y cruza la Tumba Abandonada hasta salir al exterior.',F('Stranded_Graveyard')],
+['elleh','p','Iglesia de Elleh','Church of Elleh','Primera parada: el mercader Kalé y una mesa de trabajo. Volverás aquí de noche.',F('Church_of_Elleh')],
+['torrent','p','Melina y Torrent','Torrent','Descansando en las primeras gracias (por ejemplo Ruinas del Frente) aparece Melina: acepta su trato y te da el anillo silbato de Torrent.',F('Torrent')],
+['bell','p','Campana de Invocación de Espíritus','Spirit Calling Bell','Con Torrent ya conseguido, vuelve de noche a la Iglesia de Elleh y habla con Renna. Dile que tienes a Torrent y te da la campana.',F('Renna')],
+['roundtable','tr','Mesa Redonda','Roundtable Hold','Melina te lleva al descansar en una gracia tras avanzar un poco (típicamente al llegar a la zona de Margit). Si la rechazaste, habla con ella en cualquier gracia.',F('Roundtable_Hold')],
+['keys','p','Llaves de Espada Pétrea','Stonesword Key','Guarda al menos 2 sin gastar: una para las Cenizas de la Lágrima Mimética (Nokron) y otra para la Marca ulcerada de Marika (Elphael). Cada una pide 1.',F('Stonesword_Key')]
+]},
+{id:'necrolimbo',n:'Necrolimbo y Península del Llanto',i:'Aquí estás ahora. Lo de esta zona es sencillo y nada se pierde, salvo la paciencia con Margit.',x:[
+['dectusL','p','Medallón de Dectus (izquierdo)','Dectus Medallion (Left)','En lo alto del Fuerte Haight (Necrolimbo este). Es media llave del Gran Ascensor de Dectus hacia Altus.',F('Dectus_Medallion_(Left)')],
+['siofra','p','Acceso al Río Siofra','Siofra River','Pozo del Río Siofra en el Bosque de la Niebla (Necrolimbo este). Puedes asomarte ya o dejarlo para después de Radahn.',F('Siofra_River')],
+['sellen1','q','Sellen: conócela','Sorceress Sellen','Vence a Cabeza de Calabaza en el sótano de las Ruinas de Waypoint (Necrolimbo este) y habla con Sellen. Solo hace falta para las Estrellas de la Ruina más adelante.',F('Sorceress_Sellen'),'No la ataques nunca.'],
+['leonine','tr','Bastardo Leonino','Leonine Misbegotten','Jefe del Castillo de Morne, al sur de la Península del Llanto.',F('Leonine_Misbegotten')],
+['grafted','arm','Gran espada de hoja injertada','Grafted Blade Greatsword','La suelta el Bastardo Leonino al morir. Dos por uno.',F('Grafted_Blade_Greatsword')],
+['lhutel','ash','Cenizas de Lhutel la Decapitada','Lhutel the Headless','Las suelta la Sombra del Cementerio de las Catacumbas de la Necrohondonada (Tombsward Catacombs), en la Península del Llanto.',F('Lhutel_the_Headless')],
+['margit','tr','Margit, el Augurio Caído','Margit, the Fell Omen','Jefe a las puertas del Castillo de Velo Tormentoso.',F('Margit,_the_Fell_Omen')],
+['godrick','tr','Portador de Esquirlas Godrick','Godrick the Grafted','Jefe final del Castillo de Velo Tormentoso.',F('Godrick_the_Grafted')],
+['greatrune','tr','Gran Runa','Great Rune','Activa la Gran Runa de Godrick en la Torre Divina de Necrolimbo (se llega por el puente desde el castillo).',F('Great_Runes')]
+]},
+{id:'liurnia',n:'Liurnia de los Lagos',i:'Empiezas la misión de Ranni. Es la que más se rompe, así que lee bien cada paso.',x:[
+['glintkey','p','Llave de la Academia','Academy Glintstone Key','Junto al Dragón de Piedra Brillante Smarag, al oeste de la entrada a la Academia de Raya Lucaria. Sin ella no entras.',F('Academy_Glintstone_Key')],
+['redwolf','tr','Lobo Rojo de Radagon','Red Wolf of Radagon','Primer jefe de la Academia de Raya Lucaria.',F('Red_Wolf_of_Radagon')],
+['radagonicon','tal','Icono de Radagon','Radagon Icon','Cofre de la Academia, en el segundo piso cerca de la gracia Sala de Debates, entrando por una ventana rota.',F('Radagon_Icon')],
+['rennala','tr','Rennala, Reina de la Luna Llena','Rennala, Queen of the Full Moon','Jefa final de la Academia.',F('Rennala,_Queen_of_the_Full_Moon')],
+['loretta','tr','Guardia Real Loretta','Royal Knight Loretta','Jefa al final de la Mansión de Caria (noroeste de Liurnia).',F('Royal_Knight_Loretta')],
+['nightflame','arm','Espada de la Noche y la Llama','Sword of Night and Flame','Cofre dentro de la Mansión de Caria. Aunque no la uses, quédatela.',F('Sword_of_Night_and_Flame')],
+['ranni1','q','Ranni: entra a su servicio','Ranni the Witch','Tras Loretta, sube a la Torre de Ranni, acepta servirla y habla con Blaidd, Iji y Seluvis. Luego vuelve a hablar con Ranni.',F('Ranni_the_Witch'),'Si no hablas con los tres, Ranni no avanza.'],
+['makar','tr','Dragón de Magma Makar','Magma Wyrm Makar','Jefe al fondo del Precipicio Plagado de Ruinas (norte de Liurnia).',F('Magma_Wyrm_Makar')],
+['haligL','p','Medallón Secreto del Haligtree (una mitad)','Haligtree Secret Medallion','Aldea de los Albinauricos (Liurnia): habla con la vasija vieja (Albus) y recoge la mitad. Sin las dos mitades no hay Haligtree ni Malenia.',F('Haligtree_Secret_Medallion_(Right)')],
+['fellgod','spl','Llama del Dios Caído','Flame of the Fell God','Vence a Adan, Ladrón de Fuego, en la Cárcel Eterna del Malhechor (Liurnia).',F('Flame_of_the_Fell_God')]
+]},
+{id:'caelid',n:'Caelid y Dragonbarrow',i:'Zona podrida, pero con varias cosas para la colección. Ve con nivel o con muchas ganas de morir.',x:[
+['radahn','tr','Portador de Esquirlas Radahn','Starscourge Radahn','Festival en el Castillo Melena Roja. Abre el camino al subsuelo (Nokron).',F('Starscourge_Radahn')],
+['ruins','arm','Espadón de Ruinas','Ruins Greatsword','Dúo Guerrero Descarriado y Caballero Crisol en la plaza del Castillo Melena Roja. Disponible antes del festival, o tras vencer a Radahn y agotar el diálogo de Jerren.',F('Interactive_Map?mapId=vm6a67b6fa9240c157fd42bc83&markerId=6203#tabber-Overland_Map'),'Durante el festival no aparece.'],
+['ogha','ash','Cenizas de Ogha, Caballero Melena Roja','Redmane Knight Ogha','Las suelta el Espíritu Arbóreo Pútrido de las Catacumbas de los Caídos en la Guerra (Caelid).',F('Redmane_Knight_Ogha_Ashes')],
+['dectusR','p','Medallón de Dectus (derecho)','Dectus Medallion (Right)','En el Fuerte Faroth (Dragonbarrow), el mismo sitio que la Marca ulcerada de Radagon (torre este, subiendo por una escalera).',F('Dectus_Medallion_(Right)')],
+['soreseal','tal','Marca ulcerada de Radagon','Radagon\'s Soreseal','Cadáver en el Fuerte Faroth (Dragonbarrow).',F('Radagon\'s_Soreseal')],
+['greyoll','spl','Rugido de Greyoll','Greyoll\'s Roar','Mata a la dragona Greyoll (Dragonbarrow) y cambia el encantamiento por 3 corazones de dragón en la Catedral de la Comunión Dracónica.',F('Greyoll\'s_Roar'),'Guarda 3 corazones; no los gastes todos antes.']
+]},
+{id:'subsuelo',n:'Subsuelo: Siofra, Nokron, Ainsel y Raíces Profundas',i:'Tras Radahn. Aquí está casi todo lo de Ranni y Fia. Es la zona más densa de la lista, sírvete un café.',x:[
+['nokron','p','Acceso a Nokron','Nokron, Eternal City','Tras vencer a Radahn cae una estrella en Necrolimbo: baja por ese cráter hasta Nokron. Acceso a Ainsel: portal de la Torre de Renna. Raíces Profundas: ver ficha.',F('Nokron,_Eternal_City')],
+['ancestor','tr','Espíritu Ancestral','Ancestor Spirit','Río Siofra, Hallowhorn Grounds: enciende las llamas para abrir el combate.',F('Ancestor_Spirit')],
+['gargoyles','tr','Gárgolas Denodadas','Valiant Gargoyles','Acueducto de Siofra, desde la gracia Aqueduct-Facing Cliffs.',F('Interactive_Map?mapId=vm6a67bad89240c157fd42bcf2&markerId=2976#tabber-Underground_Map')],
+['mimicboss','tr','Lágrima Mimética (jefe)','Mimic Tear','Jefe en Nokron, Ciudad Eterna.',F('Mimic_Tear')],
+['mimicash','ash','Cenizas de la Lágrima Mimética','Mimic Tear Ashes','Cofre en Nokron (Suelo Sagrado de la Noche), tras una estatua de imp: lleva una Llave de Espada Pétrea.',F('Mimic_Tear_Ashes')],
+['regal','tr','Espíritu Ancestral Majestuoso','Regal Ancestor Spirit','Nokron, Hallowhorn Grounds: enciende las llamas.',F('Regal_Ancestor_Spirit')],
+['ranni2','q','Ranni: Hoja Mata-dedos','Fingerslayer Blade','Cofre en Nokron (Suelo Sagrado de la Noche). Dásela a Ranni: te da la Estatua Carian invertida (para Fia).',F('Fingerslayer_Blade')],
+['ranni3','q','Ranni: Río Ainsel','Miniature Ranni','Torre de Renna → portal al Río Ainsel. Coge a la Ranni en miniatura, descansa y habla con ella hasta que repita.',F('Ranni_the_Witch')],
+['dragonkin','tr','Soldado Draconiano de Nokstella','Dragonkin Soldier of Nokstella','Jefe en el Río Ainsel.',F('Dragonkin_Soldier_of_Nokstella')],
+['nokstella','tal','Luna de Nokstella','Moon of Nokstella','Cofre bajo un trono enorme en Nokstella, Ciudad Eterna.',F('Moon_of_Nokstella')],
+['ranni4','q','Ranni: Sombra Funesta y Anillo','Discarded Palace Key / Dark Moon Ring','En Nokstella vence al invasor (Sombra Funesta): suelta la Llave del Palacio Descartado. Con ella abre el cofre de la Gran Biblioteca de Raya Lucaria: Anillo de la Luna Oscura.',F('Dark_Moon_Ring')],
+['astel','tr','Astel, Innato del Vacío','Astel, Naturalborn of the Void','Lago de la Putrefacción: el ataúd de piedra junto a la cascada te lleva al jefe.',F('Astel,_Naturalborn_of_the_Void')],
+['darkmoongs','arm','Gran Espada de la Luna Oscura','Dark Moon Greatsword','Altar de la Luna: Catedral de Manus Celes, bajo tierra. Dale el anillo a Ranni y recoge la espada.',F('Dark_Moon_Greatsword'),'Depende de la misión de Ranni.'],
+['rannimoon','spl','Luna Oscura de Ranni','Ranni\'s Dark Moon','Torre de Chelona, en el Altar de la Luna (resuelve el acceso a la torre; ver ficha).',F('Ranni\'s_Dark_Moon')],
+['tiche','ash','Cenizas de Tiche, Cuchillo Negro','Black Knife Tiche','Vence a Alecto en la Cárcel Eterna del Cabecilla (Altar de la Luna).',F('Black_Knife_Tiche_Ashes')],
+['fia1','q','Fia: Marca de la Muerte','Cursemark of Death','Usa la Estatua Carian invertida en el Salón de Estudio Carian (Liurnia) y sube a la Torre Divina de Liurnia: coge la Marca de la Muerte.',F('Fia')],
+['fia2','q','Fia: Raíces Profundas','Fia, the Deathbed Companion','Fia se muda a las Raíces Profundas al avanzar su misión, y como muy tarde al quemar el Árbol Áureo: si aún no está, vuelve tras la Forja. Allí vence a sus Campeones, dale la Marca, recarga la zona e interactúa con ella.',F('Fia'),'No la ataques: sin ella no hay Fortissax.'],
+['fortissax','tr','Dragón Liche Fortissax','Lichdragon Fortissax','Jefe que aparece al terminar el paso anterior.',F('Lichdragon_Fortissax')],
+['eldenstars','spl','Estrellas de Elden','Elden Stars','Cadáver en las Raíces Profundas, junto a la Cresta de la Gran Catarata.',F('Elden_Stars')]
+]},
+{id:'gelmir',n:'Monte Gelmir y Altiplano de Altus',i:'Volcanes, mansiones raras y un par de jefes de los que hacen sudar el mando.',x:[
+['dectuslift','p','Subir al Altiplano de Altus','Grand Lift of Dectus','Une las dos mitades del Medallón de Dectus y usa el Gran Ascensor de Dectus (norte de Liurnia). Alternativa: el Precipicio Plagado de Ruinas, tras Makar.',F('Grand_Lift_of_Dectus')],
+['azur','spl','Cometa Azur','Comet Azur','Habla con el Hechicero Primordial Azur, en la Aldea del Ermitaño (Monte Gelmir).',F('Comet_Azur'),'No le ataques.'],
+['sellen2','q','Sellen: Rompesellos','Sellian Sealbreaker','Vuelve con Sellen tras ver a Azur y agota sus diálogos hasta que te dé el Rompesellos de Sellia.',F('Sorceress_Sellen')],
+['starsruin','spl','Estrellas de la Ruina','Stars of Ruin','Escondite de Sellia (Caelid): abre la puerta sellada con el Rompesellos y habla con Lusat.',F('Stars_of_Ruin')],
+['godskinnoble','tr','Noble Sacrodermo','Godskin Noble','Mansión del Volcán (Templo de Eiglay).',F('Godskin_Noble')],
+['rykard','tr','Portador de Esquirlas Rykard','Rykard, Lord of Blasphemy','Jefe final de la Mansión del Volcán.',F('Rykard,_Lord_of_Blasphemy')],
+['devourer','arm','Cetro del Devorador','Devourer\'s Scepter','Lo suelta Bernahl: en la Choza del Señor de la Guerra o como invasor en Farum Azula. Si no lo haces ahora, te lo llevas allí.',F('Devourer\'s_Scepter')],
+['elemer','tr','Elemer de la Zarza','Elemer of the Briar','Jefe del Castillo Sombrío (Altus).',F('Elemer_of_the_Briar')],
+['marais','arm','Espada del Verdugo de Marais','Marais Executioner\'s Sword','La suelta Elemer.',F('Marais_Executioner\'s_Sword')],
+['godfreyicon','tal','Icono de Godfrey','Godfrey Icon','Vence a Godefroy el Injertado en la Cárcel Eterna del Linaje Dorado (Altus).',F('Godfrey_Icon')],
+['kristoff','ash','Cenizas de Kristoff','Ancient Dragon Knight Kristoff','Las suelta el Héroe Antiguo de Zamor en la Tumba del Héroe Santificado (Altus).',F('Ancient_Dragon_Knight_Kristoff_Ashes')]
+]},
+{id:'leyndell',n:'Leyndell, Capital Real',i:'La zona con el único objeto con fecha de caducidad de toda la lista.',x:[
+['runes2','p','Dos Grandes Runas para entrar','Great Runes','Para cruzar la entrada de Leyndell necesitas 2 Grandes Runas (por ejemplo Godrick y Radahn o Rennala).',F('Great_Runes')],
+['godfreyshade','tr','Godfrey, Primer Señor del Círculo','Godfrey, First Elden Lord','Sombra dorada de Godfrey en Leyndell.',F('Godfrey,_First_Elden_Lord_(Golden_Shade)')],
+['gransax','arm','Rayo de Gransax','Bolt of Gransax','Lanza del gigante caído en Leyndell (ficha con ruta exacta).',F('Bolt_of_Gransax'),'Se pierde para siempre al ir a Farum Azula. Cógelo YA.'],
+['morgott','tr','Portador de Esquirlas Morgott','Morgott, the Omen King','Jefe final de Leyndell.',F('Morgott,_the_Omen_King')],
+['rold','p','Medallón de Rold','Rold Medallion','Tras vencer a Morgott, habla con Melina en la gracia del campo de batalla y te lo da. Abre el Gran Ascensor de Rold hacia los Picos de los Gigantes.',F('Rold_Medallion')],
+['mohgomen','tr','Mohg, el Augurio','Mohg, the Omen','Catedral de los Abandonados, al fondo de las cloacas (Barrios Subterráneos).',F('Mohg,_the_Omen')],
+['flame1','q','Activa la gracia de la Llama Frenética','Frenzied Flame Proscription','Tras Mohg el Augurio, pasa la puerta secreta y descansa en la gracia ante la puerta roja. NO la abras.',F('Frenzied_Flame_Proscription'),'Abrirla ahora te cierra los otros finales.']
+]},
+{id:'picos',n:'Picos de los Gigantes, Nieve, Mohgwyn y Haligtree',i:'Haz todo esto antes de la Forja de los Gigantes para dejar el final limpio.',x:[
+['niall','tr','Comandante Niall','Commander Niall','Jefe del Castillo Sol.',F('Commander_Niall')],
+['eclipse','arm','Shotel del Eclipse','Eclipse Shotel','Cofre en la Iglesia del Eclipse del Castillo Sol.',F('Eclipse_Shotel')],
+['haligR','p','Medallón Secreto del Haligtree (otra mitad)','Haligtree Secret Medallion','En el Castillo Sol, tras el Comandante Niall. Úne las dos mitades y úsalas en el Gran Ascensor de Rold para ir al Campo Nevado Consagrado.',F('Haligtree_Secret_Medallion_(Left)')],
+['foundingrain','spl','Lluvia Estelar Fundacional','Founding Rain of Stars','Cofre en lo alto de la Torre de la Herejía (Picos).',F('Founding_Rain_of_Stars')],
+['firegiant','tr','Gigante de Fuego','Fire Giant','Jefe en los Picos de los Gigantes.',F('Fire_Giant')],
+['goldenorder','arm','Gran Espada de la Orden Dorada','Golden Order Greatsword','La suelta el Cruzado Descarriado en la Cueva del Abandonado (Campo Nevado Consagrado).',F('Golden_Order_Greatsword')],
+['ordina','p','Ordina y el portal al Haligtree','Ordina, Liturgical Town','En el Campo Nevado Consagrado, enciende las 4 estatuas de Ordina para abrir el portal al Haligtree.',F('Ordina_Liturgical_Town')],
+['mohg','tr','Portador de Esquirlas Mohg','Mohg, Lord of Blood','Palacio de Mohgwyn. La vía fácil: el portal escondido del Campo Nevado Consagrado (ver ficha). La otra es la misión de Varré.',F('Mohg,_Lord_of_Blood')],
+['lorettah','tr','Loretta, Caballero del Haligtree','Loretta, Knight of the Haligtree','Jefa en el Haligtree de Miquella (hacen falta las dos mitades del Medallón Secreto).',F('Loretta,_Knight_of_the_Haligtree')],
+['dragoncrest','tal','Talismán Gran Escudo Blasón de Dragón','Dragoncrest Greatshield Talisman','Cofre en un tejado de Elphael, cerca de la gracia Desagüe.',F('Dragoncrest_Greatshield_Talisman')],
+['finlay','ash','Cenizas de Finlay, Caballera Imputrescible','Cleanrot Knight Finlay','Cofre en Elphael.',F('Cleanrot_Knight_Finlay_Ashes')],
+['marikaseal','tal','Marca ulcerada de Marika','Marika\'s Soreseal','Sala sellada de Elphael: lleva una Llave de Espada Pétrea.',F('Marika\'s_Soreseal')],
+['malenia','tr','Portadora de Esquirlas Malenia','Malenia, Blade of Miquella','Jefa final de Elphael. Suerte. Mucha.',F('Malenia,_Blade_of_Miquella')],
+['godslaying','tr','Armamento Matadioses','God-Slaying Armament','Sube un arma a +25 (o +10 si usa piedras somber). Tu arma de destreza principal servirá.',F('Upgrades')]
+]},
+{id:'farum',n:'Forja de los Gigantes y Farum Azula',i:'Punto de no retorno para Leyndell. Repasa que tienes el Rayo de Gransax.',x:[
+['aflame','tr','Arboricidio','Erdtree Aflame','Quema el Árbol Áureo en la Forja de los Gigantes. Es obligatorio para cualquier final.',F('Forge_of_the_Giants')],
+['godskinduo','tr','Dúo Sacrodermo','Godskin Duo','Jefe en Farum Azula.',F('Godskin_Duo')],
+['oldlord','tal','Talismán del Viejo Señor','Old Lord\'s Talisman','Cofre en una rotonda de Farum Azula.',F('Old_Lord\'s_Talisman')],
+['placidusax','tr','Señor Dragón Placidusax','Dragonlord Placidusax','Jefe oculto de Farum Azula (ficha con el acceso).',F('Dragonlord_Placidusax')],
+['maliketh','tr','Maliketh, la Hoja Negra','Maliketh, the Black Blade','Jefe final de Farum Azula.',F('Maliketh,_the_Black_Blade')]
+]},
+{id:'ceniza',n:'Leyndell, Capital Ceniza',i:'La recta final.',x:[
+['favor','tal','Favor del Árbol Áureo +2','Erdtree\'s Favor +2','Sobre un tronco en un patio de la Capital Ceniza (ficha con ruta).',F('Erdtree\'s_Favor_%2B2')],
+['hoarah','tr','Hoarah Loux, el Guerrero','Hoarah Loux, Warrior','Jefe del Trono del Círculo.',F('Godfrey,_First_Elden_Lord')],
+['beast','q','Vence a Radagon y la Bestia de Elden','Elden Beast','Último combate. Al terminar, descansa en la gracia y NO toques la estatua.',F('Elden_Beast')]
+]},
+{id:'finales',n:'Los 3 finales con la copia del guardado',i:'El truco que convierte tres partidas en una. Hazlo despacio y en este orden.',x:[
+['f1','q','Sube la copia a la nube','PS Plus','Desactiva la sincronización automática de Elden Ring y sube el guardado a mano a la nube de PS Plus (en PS4 también vale un USB).',F('Trophy_and_Achievement_Guide')],
+['endlord','tr','Señor del Círculo','Elden Lord','Toca la estatua y elige el final normal. Cuando te ofrezca Nueva Partida+, di que no.',F('Endings')],
+['endstars','tr','Era Estelar','Age of the Stars','Cierra el juego, descarga la copia de la nube sobrescribiendo, y usa la señal de Ranni ante la estatua.',F('Endings')],
+['endflame','tr','Señor de la Llama Frenética','Lord of Frenzied Flame','Vuelve a descargar la copia. Viaja a la gracia de la Llama Frenética, quítate toda la armadura, abre la puerta, acepta la llama y vuelve a la estatua.',F('Endings'),'Viajar allí tras la Bestia lo indica PowerPyx; no lo hemos podido confirmar en otra fuente.'],
+['plat','tr','Círculo de Elden (platino)','Elden Ring','Salta solo cuando tengas los otros 41. Felicidades, ya puedes desinstalar con la cabeza alta.',F('Trophy_and_Achievement_Guide')]
+]}
+];
+const CAT={arm:['Armamentos',9],ash:['Cenizas',6],spl:['Hechizos',7],tal:['Talismanes',8]};
+const LEGT={arm:'Armamentos legendarios',ash:'Cenizas legendarias',spl:'Hechizos legendarios',tal:'Talismanes legendarios'};
+const KEY='er-platino-v1';
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=Z.flatMap(z=>z.x);
+const zonesEl=document.getElementById('zones');
+zonesEl.innerHTML=Z.map(z=>`<section class="zone" id="${z.id}"><div class="zhead"><h2>${esc(z.n)}</h2><span class="cnt" data-c="${z.id}"></span></div><div class="bar"><i data-b="${z.id}"></i></div><p class="zintro">${esc(z.i)}</p><ul class="list">${z.x.map(([id,k,t,en,d,u,m])=>`<li class="it" data-id="${id}" data-k="${k}" data-s="${esc((t+' '+en+' '+d+' '+z.n).toLowerCase())}"><input type="checkbox" id="c-${id}" aria-label="${esc(t)}"><label for="c-${id}" class="t">${esc(t)} <span class="en">· ${esc(en)}</span></label><div class="d">${esc(d)}</div>${m?`<div class="w">⚠ ${esc(m)}</div>`:''}<div class="meta">${k==='tr'?'<span class="tag">Trofeo</span>':k==='q'?'<span class="tag q">Paso de misión</span>':k==='p'?'<span class="tag q">Recorrido</span>':`<span class="tag">${esc(LEGT[k])}</span>`}${m?'<span class="tag m">Perdible</span>':''}<a href="${u}" target="_blank" rel="noopener">Ubicación y mapa ↗</a></div></li>`).join('')}</ul></section>`).join('');
+document.getElementById('nav').innerHTML=Z.map(z=>`<a href="#${z.id}" data-n="${z.id}">${esc(z.n.split(',')[0].split(' y ')[0].split(':')[0])}</a>`).join('');
+function render(){
+  for(const li of document.querySelectorAll('.it')){const on=done.has(li.dataset.id);li.classList.toggle('ok',on);li.querySelector('input').checked=on}
+  for(const z of Z){const c=z.x.filter(x=>done.has(x[0])).length;document.querySelector(`[data-c="${z.id}"]`).textContent=`${c}/${z.x.length}`;document.querySelector(`[data-b="${z.id}"]`).style.width=(100*c/z.x.length)+'%';document.querySelector(`[data-n="${z.id}"]`).classList.toggle('done',c===z.x.length)}
+  const cats=Object.keys(CAT).map(k=>{const c=all.filter(x=>x[1]===k&&done.has(x[0])).length;return[k,c,CAT[k][1]]});
+  const legDone=cats.filter(([k,c,t])=>c>=t).length;
+  const tr=all.filter(x=>x[1]==='tr'&&done.has(x[0])).length+legDone;
+  document.getElementById('tn').textContent=tr+'/42';
+  document.getElementById('pn').textContent=Math.round(100*done.size/all.length)+' % de la ruta';
+  document.getElementById('arc').setAttribute('stroke-dasharray',(540.4*tr/42)+' 541');
+  document.getElementById('stats').innerHTML=cats.map(([k,c,t])=>`<div class="stat${c>=t?' full':''}"><b>${c}/${t}</b><span>${CAT[k][0]}</span></div>`).join('');
+}
+let db=null,ref=null,timer=null,writing=false,pending=false;
+const sync=document.getElementById('sync');
+async function push(){if(!ref)return;if(writing){pending=true;return}writing=true;try{await ref.set({done:[...done],at:Date.now()});sync.textContent='Progreso guardado en tu cuenta'}catch(e){sync.textContent='Guardado solo en este navegador'}writing=false;if(pending){pending=false;push()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}clearTimeout(timer);timer=setTimeout(push,800)}
+zonesEl.addEventListener('change',e=>{const li=e.target.closest('.it');if(!li)return;e.target.checked?done.add(li.dataset.id):done.delete(li.dataset.id);render();save()});
+document.getElementById('ot').addEventListener('change',e=>document.body.classList.toggle('only-tr',e.target.checked));
+document.getElementById('hd').addEventListener('change',e=>document.body.classList.toggle('hide-done',e.target.checked));
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();for(const li of document.querySelectorAll('.it'))li.style.display=!q||li.dataset.s.includes(q)?'':'none'});
+
+// Código de progreso: un bit por paso en un orden fijo; los pasos nuevos se añaden al final de IDS.
+const IDS=['aflame','ancestor','astel','azur','beast','bell','chapel','darkmoongs','dectusL','dectusR','dectuslift','devourer','dragoncrest','dragonkin','eclipse','eldenstars','elemer','elleh','endflame','endlord','endstars','f1','favor','fellgod','fia1','fia2','finlay','firegiant','flame1','fortissax','foundingrain','gargoyles','glintkey','godfreyicon','godfreyshade','godrick','godskinduo','godskinnoble','godslaying','goldenorder','grafted','gransax','graveyard','greatrune','greyoll','haligL','haligR','hoarah','keys','kristoff','leonine','lhutel','loretta','lorettah','makar','malenia','maliketh','marais','margit','marikaseal','mimicash','mimicboss','mohg','mohgomen','morgott','niall','nightflame','nokron','nokstella','ogha','oldlord','ordina','placidusax','plat','radagonicon','radahn','ranni1','ranni2','ranni3','ranni4','rannimoon','redwolf','regal','rennala','rold','roundtable','ruins','runes2','rykard','sellen1','sellen2','siofra','soreseal','starsruin','tiche','torrent'];
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return Uint8Array.from(atob(t),c=>c.charCodeAt(0))};
+function enc(){const u=new Uint8Array(Math.ceil(IDS.length/8));IDS.forEach((id,i)=>{if(done.has(id))u[i>>3]|=1<<(i&7)});return 'ER1-'+b64(u)}
+function dec(t){const m=String(t).trim().match(/^ER1-([A-Za-z0-9_-]+)$/);if(!m)return null;const u=unb64(m[1]);const out=[];IDS.forEach((id,i)=>{if((i>>3)<u.length&&u[i>>3]&(1<<(i&7)))out.push(id)});return out}
+const sh=document.getElementById('share'),shtxt=document.getElementById('shtxt'),codeEl=document.getElementById('code'),go=document.getElementById('go'),shmsg=document.getElementById('shmsg');
+let mode='';
+function openShare(m){mode=m;sh.hidden=false;shmsg.textContent='';if(m==='exp'){shtxt.textContent='Copia este código y mándalo por WhatsApp a quien juega contigo. Al importarlo, se suman tus casillas a las suyas sin borrar nada.';codeEl.value=enc();codeEl.readOnly=true;go.textContent='Copiar';codeEl.select()}else{shtxt.textContent='Pega aquí el código que te han mandado. Se marcarán sus casillas además de las tuyas; no se desmarca nada.';codeEl.value='';codeEl.readOnly=false;go.textContent='Importar';codeEl.focus()}}
+document.getElementById('exp').addEventListener('click',()=>openShare('exp'));
+document.getElementById('imp').addEventListener('click',()=>openShare('imp'));
+document.getElementById('cl').addEventListener('click',()=>{sh.hidden=true});
+go.addEventListener('click',async()=>{
+  if(mode==='exp'){codeEl.select();try{await navigator.clipboard.writeText(codeEl.value);shmsg.textContent='Copiado. Ya puedes pegarlo en WhatsApp.'}catch(e){shmsg.textContent='No he podido copiar solo: mantén pulsado el código y cópialo a mano.'}return}
+  let got=null;try{got=dec(codeEl.value)}catch(e){}
+  if(!got){shmsg.textContent='Ese código no parece válido. Debe empezar por ER1-.';return}
+  const before=done.size;for(const id of got)done.add(id);render();save();
+  shmsg.textContent=`Listo: ${done.size-before} casillas nuevas marcadas.`;
+});
+render();
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  ref=db.doc('data/users/'+id+'/platino');
+  const s=await ref.get();
+  if(s.exists){const d=s.data();if(Array.isArray(d.done)){for(const x of d.done)if(typeof x==='string')done.add(x)}}
+  try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}
+  render();sync.textContent='Progreso guardado en tu cuenta';
+}catch(e){sync.textContent='Guardado solo en este navegador'}})();
+}
+</script>
+</body>
+</html>
